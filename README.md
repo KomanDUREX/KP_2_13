@@ -1,5 +1,12 @@
-# Vue 3 + Vite
-
-This template should help get you started developing with Vue 3 in Vite. The template uses Vue 3 `<script setup>` SFCs, check out the [script setup docs](https://v3.vuejs.org/api/sfc-script-setup.html#sfc-script-setup) to learn more.
-
-Learn more about IDE Support for Vue in the [Vue Docs Scaling up Guide](https://vuejs.org/guide/scaling-up/tooling.html#ide-support).
+# KP_2_13 — TaskFlow
+Продовження КП 2/12: окремий екран «Серверні дані» (D1 CRUD).
+Локальна дошка, Pinia, IndexedDB та PWA залишені без змін.
+## Запуск
+Стартувати Worker (KP_2_13_API) локально на 8787.
+```sh
+npm install
+npm run dev -- --port 5173 --strictPort
+npm run build
+```
+У .env.local (не комітити) вказати VITE_API_URL=http://127.0.0.1:8787.
+Перейти до «Серверні дані»: проєкти, завдання, дедлайн, пошук, фільтр, статистика та пагінація.
