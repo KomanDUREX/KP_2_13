@@ -1,8 +1,8 @@
 <template>
-<f7-page name="server-data">
+<f7-page name="server-data" class="tf3-page">
   <f7-navbar title="Серверні дані" back-link="Назад" />
   <f7-block class="server-data">
-    <p>D1 — окремі серверні дані. Локальні завдання TaskFlow не змінюються.</p>
+    <section class="server-hero"><small>TASKFLOW / SERVER DATA</small><h1>Серверні дані</h1><p>D1 — окремі серверні дані. Локальні завдання TaskFlow не змінюються.</p></section>
     <p v-if="error" role="alert" class="error">{{error}}</p>
     <p v-if="busy" role="status">Завантаження...</p>
     <button class="refresh" :disabled="busy" @click="load">Оновити дані</button>
@@ -47,6 +47,7 @@
 </f7-page>
 </template>
 <script setup>
+import '../css/task-components.css';
 import {onMounted,ref} from 'vue';
 import {projectsApi,tasksApi,statistics} from '../services/d1-client.js';
 const projects=ref([]),tasks=ref([]),busy=ref(false),error=ref('');
@@ -77,12 +78,26 @@ function applyFilter(){offset.value=0;return load()}
 function page(delta){offset.value=Math.max(0,offset.value+delta*limit);return load()}
 </script>
 <style scoped>
-.server-data{max-width:1050px;margin:auto;padding:12px}
-.columns{display:grid;grid-template-columns:1fr 1fr;gap:14px}
-form,article,.filters{display:grid;gap:5px;padding:10px;margin:8px 0;border:1px solid #aaa;border-radius:8px;background:var(--f7-card-bg-color)}
-.server-data input,.server-data textarea,.server-data select,.server-data button{box-sizing:border-box;width:100%;padding:6px;min-height:32px;border:1px solid #888;border-radius:5px;color:inherit;background:transparent}
-.server-data textarea{height:42px}.server-data button{cursor:pointer}.server-data button:disabled{opacity:.5;cursor:default}
-.server-data h2{margin:8px 0;font-size:20px}.server-data p{margin:4px 0;overflow-wrap:anywhere}
-.stats,.actions{display:flex;align-items:center;gap:6px;flex-wrap:wrap}.stats span{border:1px solid #888;padding:6px;border-radius:5px}.actions>*{flex:1}.error{color:#c62828;font-weight:600}
-@media(max-width:620px){.columns{grid-template-columns:1fr}}
+.server-data{box-sizing:border-box;width:100%;max-width:1180px;margin:0 auto;padding:20px 18px 80px;color:#edf4ff}
+.server-hero{padding:22px 26px;border:1px solid #28435f;border-radius:18px;background:linear-gradient(135deg,#183451,#101d31 65%,#0d1728);margin-bottom:16px}
+.server-hero small{color:#58c7ef;font-size:11px;font-weight:700;letter-spacing:1.5px}
+.server-hero h1{margin:8px 0;color:#fff;font-size:27px}.server-hero p{color:#adbed3;line-height:1.6}
+.columns{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;align-items:start}
+.columns section{min-width:0}
+form,article,.filters{display:grid;gap:9px;padding:16px;margin:10px 0;border:1px solid #2a405b;border-radius:15px;background:#142237;color:#edf4ff}
+.server-data label{display:grid;gap:5px;color:#d7e4f5;font-size:13px;font-weight:600}
+.server-data input,.server-data textarea,.server-data select{box-sizing:border-box;display:block;width:100%;min-width:0;padding:9px 12px;min-height:38px;border:1px solid #39526f;border-radius:9px;color:#f0f7ff;background:#0c1728;font:inherit;color-scheme:dark}
+.server-data textarea{min-height:52px;resize:vertical}
+.server-data button{box-sizing:border-box;padding:8px 12px;min-height:36px;border:1px solid #526c8c;border-radius:9px;background:#203550;color:#eff7ff;font:inherit;font-weight:600;cursor:pointer}
+.server-data button:hover{filter:brightness(1.12)}.server-data button:disabled{opacity:.5;cursor:default}
+form>button:not([type]),.refresh,.filters>button{background:#168fbd;border-color:#39afe0;color:#fff}
+.refresh{width:100%;margin-bottom:12px}
+.actions button:last-child{border-color:#b85d6a;color:#ffb6be}
+.server-data h2{margin:16px 0 10px;font-size:21px;color:#fff}.server-data p{margin:4px 0;overflow-wrap:anywhere}
+article strong{font-size:17px;color:#fff}article p{color:#aabbd0}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-bottom:16px}
+.stats span{border:1px solid #263a52;padding:14px 12px;border-radius:14px;background:#142237;font-size:14px;color:#eef5ff;font-weight:600}
+.actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.actions>*{flex:1;text-align:center}
+.error{padding:10px 12px;border:1px solid #d26d6d;border-radius:8px;color:#ffd1d1;background:#572a35;font-weight:600}
+@media(max-width:700px){.columns{grid-template-columns:1fr}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.server-data{padding:14px 12px 50px}.server-hero{padding:18px}}
 </style>
